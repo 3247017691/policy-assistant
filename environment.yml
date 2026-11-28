@@ -1,0 +1,41 @@
+name: insurance_env_3135
+channels:
+  - defaults
+dependencies:
+  - python=3.13.5
+  - pip:
+
+      - fastapi==0.143.0
+      - uvicorn[standard]==0.54.0
+      - python-multipart==0.0.32
+      - python-dotenv==1.2.4
+
+      - sqlalchemy==2.1.4
+
+      - psycopg[binary,pool]==3.3.6
+
+      - redis==6.3.0
+
+      - nacos-sdk-python==3.2.0
+
+      - langchain==1.4.5
+      - langchain-openai==1.7.1
+      - langgraph==1.2.15
+
+      - langgraph-checkpoint-postgres==3.2.0
+      - langchain-mcp-adapters==0.3.2  # Nuclearsecurity MCP Client
+
+      - pymilvus==3.0.2
+
+      - pypdf==6.20.1
+      - python-docx==1.2.0
+
+      - httpx==0.28.1
+
+      - pyjwt==2.15.1
+      - cryptography==50.0.2
+
+      - pyyaml==6.0.3
+      - a2a-sdk>=0.3.20,<1.0.0
+
+

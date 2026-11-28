@@ -1,0 +1,72 @@
+# ===== Python Cache andCompiler =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# ===== VirtualEnvironment =====
+.venv/
+venv/
+env/
+environment/
+site-packages/
+
+# ===== IDE / Editor =====
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# ===== Environmentvariables andkeys (.env.example Retentionrequired) =====
+.env
+.env.*
+!.env.example
+
+# ===== Logging =====
+logs/
+*.log
+*.log.*
+log/
+
+# ===== Temporarydocuments =====
+tmp/
+temp/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ===== BackupFiles (docs/*-backup Wait.) =====
+*.bak
+
+# ===== SystemFile =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local settings and generated files
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+node_modules/
+__pycache__/
+.venv/
+target/
+dist/

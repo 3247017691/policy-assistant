@@ -1,0 +1,110 @@
+server:
+  port: 7090  #ServicePort
+  host: 0.0.0.0 #Listen to allnetworkinterfaces
+  logger:
+    level: DEBUG # LogLevel: CRITICAL, ERROR, WARNING, INFO, DEBUG
+
+db:
+
+  url: "postgresql+psycopg://learninglab@insurance-data.example.invalid:5432/postgres"
+  pool_size: 10           # Connectpoolsize
+  max_overflow: 20        # Maximumnumber ofconnectionsbeyondconnectpool
+  pool_timeout: 30        # Waiting time when noconnection is in thepool
+  pool_recycle: 1800      # Connectionrecovery time (sec))
+  echo: false             # ConsoleOutput SQL
+
+checkpoint:
+
+  enabled: true
+
+
+  dsn: ""
+  pool-size: 5            # Connectpoolsize (checkpoint Itslow-frequency. No need for thepool.)
+
+  ttl-seconds: 604800
+
+redis:
+
+  host: 192.168.12.129
+  port: 6379
+  password: REPLACE_AT_RUNTIME
+  db: 0
+
+ai:
+  openai:
+    model: deepseek-v4.1-flash-1017
+    api-key: ${ALIYUN_API_KEY}
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    temperature: 0.8
+    timeout: 30
+  advisor:
+    max-messages: 20
+    ttl-seconds: 604800
+  hitl:
+
+    enabled: true
+
+    max-rounds: 1
+
+
+
+a2a:
+  rag:
+    url: http://127.0.0.1:18080  # policy_knowledge A2A Service (AgentCard Yes. /.well-known/agent-card.json)
+    timeout: 180                 # Single-cycleknowledgequestions andanswers arealways timed out (secs)); RAG Sub-QueryPolicy in CPU Its asingleround. 60s+
+    retry-interval: 30           # Unavailableexitwindow (sec),directlyreturnedemptyinsidewindow
+
+insurance:
+  app:
+    gateway-url: http://127.0.0.1:7068
+    route-prefix: /policyhub-insurance-app
+
+    host: 127.0.0.1
+    port: 7065
+    product-list-path: /product/find-insurance-product   # POST, body=Productquerycondition,returnlist ofproducts insale
+    warranty-list-path: /mined/my-warrantys              # POST, body Itmust be. {} (Empty body Yes. NPE), Headband. user-token, Return myinsurancepolicy.
+    warranty-detail-path: /mined/detail/{warrantyId}     # POST, Pathparameter is theprimarykey id, Returnfullvolume ofindividualcontractfiles
+    sick-search-path: /seek-advice/sick-search           # POST, body={sickKeyName}, Diseasename → Diseasecode
+    underwrite-batch-path: /seek-advice/underwrite-batch # POST, body={insuranceIds,sickKeys}, Product-by-productsafeguards
+    underwrite-scope-path: /seek-advice/underwrite-scope # POST, body={insuranceIds}, Productnotificationrange + Pathologicaldictionary
+    timeout: 10                # secondstheruleengineshouldreturnquickly and timeout isdeemed notavailable
+
+  query:
+    limit: 3                   # Defaultnumber ofentries whennumbering is notspecified
+
+
+product:
+  recommend:
+    limit: 5                   # Onereturn to theproductbarceiling for thelargemodel (toolinput can becovered,hardceiling) 10)
+
+underwrite:
+  tool:
+    provider: mcp
+
+mcp:
+  underwrite:
+
+
+
+
+
+
+    url: http://127.0.0.1:7065/sse
+
+auth:
+  user-token:
+    header: user-token
+
+
+    key-prefix: "oauth:user-token:"
+
+nacos:
+  server-addr: 192.168.12.129:8848 # nacosRegistrationCentre
+  username: nacos
+  password: REPLACE_AT_RUNTIME
+  config:
+    namespace: public
+    group: SEATA_GROUP
+  discovery:
+    name: ai-agent
+    ip: 192.168.12.1
